@@ -7,19 +7,17 @@ To publish new versions, first follow the [setup instructions](http://peterdowns
 ### Publishing new versions
 
  1. Update `setup.py` and `CHANGELOG.md`.
- 2. Commit:
+ 2. Commit and push:
 
         $ git commit -m "fluent X.Y.X"
-
- 3. Tag the commit:
-
-        $ git tag -s X.Y.Z
-
- 4. Push the commit and the tag:
-
         $ git push
-        $ git push --tags
 
- 5. Publish:
+ 3. [Draft a new release](https://github.com/projectfluent/python-fluent/releases/new) on GitHub.
+
+    - Use `X.Y.Z` for the tag name (without the `v`).
+    - Use `fluent X.Y.Z (Month DD)` for the release title.
+    - Copy the relevant part of the CHANGELOG.
+
+ 4. Publish:
 
         $ python setup.py sdist upload -r pypi
