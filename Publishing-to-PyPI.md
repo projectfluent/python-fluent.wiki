@@ -19,7 +19,7 @@ For patch releases, where only the `Z` in `X.Y.Z` changes, choose `Z` as `max(cu
  3. [Draft a new release](https://github.com/projectfluent/python-fluent/releases/new) on GitHub.
 
     - Use `X.Y.Z` for the tag name (without the `v`).
-    - Use `fluent X.Y.Z (Month DD)` for the release title.
+    - Use `fluent X.Y.Z` for the release title.
     - Copy the relevant part of the CHANGELOG.
 
  4. Publish:
