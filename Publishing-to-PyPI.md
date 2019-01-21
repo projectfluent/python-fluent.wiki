@@ -28,7 +28,7 @@ For either package:
     
     Or
   
-        $ git commit -m "fluent.syntax X.Y.Z"
+        $ git commit -m "fluent.runtime X.Y.Z"
 
     Then
 
