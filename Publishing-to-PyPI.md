@@ -1,29 +1,50 @@
 `python-fluent` hosts the code of the following packages available on PyPI:
 
 - [fluent.syntax](https://pypi.python.org/pypi/fluent.syntax)
+- [fluent.runtime](https://pypi.python.org/pypi/fluent.runtime)
 
 ### Setup
 
-To publish new versions, first follow the [setup instructions](http://peterdowns.com/posts/first-time-with-pypi.html) regarding `.pypirc`.
+To publish new versions, first follow the [setup instructions for twine](https://packaging.python.org/tutorials/packaging-projects/#uploading-the-distribution-archives) and for the [.pypirc file](https://docs.python.org/3/distutils/packageindex.html#pypirc).
 
 ### Publishing new versions
 
- 1. `cd fluent.syntax`
- 1. Update `setup.py` and `CHANGELOG.md`.
- 1. Commit and push:
+For either package:
 
-        $ git commit -m "fluent X.Y.Z"
+ 1. From the root, ensure correct file permissions:
+
+        $ git ls-tree --full-tree --name-only -r HEAD | xargs chmod ugo+r
+        $ find . -type d | xargs chmod ugo+x
+
+ 1. If you normally use a different umask, set umask to 000:
+
+        $ umask 000
+
+ 1. `cd fluent.syntax` or `cd fluent.runtime`
+ 1. Update `setup.py` and `CHANGELOG.md`.
+ 1. Commit and push. Either:
+
+        $ git commit -m "fluent.syntax X.Y.Z"
+    
+    Or
+  
+        $ git commit -m "fluent.syntax X.Y.Z"
+
+    Then
+
         $ git push
 
  1. [Draft a new release](https://github.com/projectfluent/python-fluent/releases/new) on GitHub.
 
-    - Use `fluent.syntax@X.Y.Z` for the tag name
-    - Use `fluent.syntax X.Y.Z` for the release title.
+    - Use `fluent.syntax@X.Y.Z` or `fluent.runtime@X.Y.Z` for the tag name 
+    - Use `fluent.syntax X.Y.Z` or `fluent.runtime X.Y.Z` for the release title.
     - Copy the relevant part of the CHANGELOG.
 
  1. Publish:
 
-        $ python setup.py sdist upload -r pypi
+        $ rm -rf *.egg-info
+        $ twine upload dist/XXX.tar.gz    # the new package you just created
+
 ----
 
 ### The `fluent` package
