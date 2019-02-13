@@ -42,8 +42,9 @@ For either package:
 
  1. Publish:
 
-        $ rm -rf *.egg-info
-        $ twine upload dist/XXX.tar.gz    # the new package you just created
+        $ rm -rf *.egg-info build dist
+        $ python setup.py sdist bdist_wheel
+        $ twine upload dist/XXX.tar.gz dist/XXX.whl    # the new packages you just created
 
 ----
 
