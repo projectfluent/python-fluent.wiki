@@ -1,5 +1,6 @@
 `python-fluent` hosts the code of the following packages available on PyPI:
 
+- [fluent.pygments](https://pypi.python.org/pypi/fluent.pygments)
 - [fluent.syntax](https://pypi.python.org/pypi/fluent.syntax)
 - [fluent.runtime](https://pypi.python.org/pypi/fluent.runtime)
 
@@ -21,13 +22,11 @@ For either package:
         $ umask 000
 
  1. `cd fluent.syntax` or `cd fluent.runtime`
- 1. Update `setup.py` and `CHANGELOG.md`.
- 1. Commit and push. Either:
+ 1. Update `setup.cfg` and `CHANGELOG.rst`.
+ 1. Commit and push. One of:
 
+        $ git commit -m "fluent.pygments X.Y.Z"
         $ git commit -m "fluent.syntax X.Y.Z"
-    
-    Or
-  
         $ git commit -m "fluent.runtime X.Y.Z"
 
     Then
